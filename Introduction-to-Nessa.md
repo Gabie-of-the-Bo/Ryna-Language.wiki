@@ -7,7 +7,3 @@ _Nessa_ is kind of a mashup of three languages:
 sublanguage called _NDL_ (_Nessa Definition Language_) that is used in order to extend the syntax of the language in some ways.
 * **_Nessa Axioms_**: this part allows the user to specify the axioms that control how properties work. This part should be minimal, and only act as basic building blocks for full proofs.
 * **_Nessa Proofs_**: as you may have guessed, this is the fully formal part that allows the users to construct proofs for the programs they construct.
-
-We really encourage the reader to learn this language in the very same order that is shown above. In order to do this, we provide a small tutorial with all the basic points of the _Nessa language_. You can see this in the sidebar to the right (start form the top, end at the bottom).
-
-Happy coding ;)
