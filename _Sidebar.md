@@ -6,10 +6,14 @@
 5. [Custom classes and casts](https://github.com/Gabie-of-the-Bo/Nessa-Language/wiki/Custom-classes-and-casts)
 6. [Defining new tokens](https://github.com/Gabie-of-the-Bo/Nessa-Language/wiki/Defining-new-tokens-(Nessa-Definition-Language))
 
+# _Nessa Axioms_
+1. About axioms and logic
+2. Property types and advanced binding
+3. Axiom syntax
+    * _TODO_
+
 # _Nessa Proofs_
 1. A harder introduction
-2. Property types and advanced binding
-3. _Nessa Axioms_
-    * _TODO_
-4. Proof syntax
+2. Targets
+3. Proof syntax
     * _TODO_
