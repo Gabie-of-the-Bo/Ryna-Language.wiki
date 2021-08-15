@@ -70,6 +70,34 @@ is_prime(n: Number) {
 
 We will see these flow control mechanics more in depth in later sections.
 
-As you can see, this language is very standard for now, so it should be kind of easy to learn to program in it :)
+## A full example
+
+Let's create a full example. This module will contain functions to crate an array with a range of values:
+
+```typescript
+// array_range.nessa
+
+range_array(from: Number, to: Number) {
+    let res: Array<Number> = [];
+
+    for i in range(from, to) {
+        res.push(i)
+    }
+
+    return res;
+}
+```
+
+Now we create a main module and import the function:
+
+```typescript
+// main.nessa
+
+import array_range;
+
+println(range_array(0, 10)) // Prints [0, 1, ..., 9]
+```
+
+As you can see, this language is very standard for now, so it should be kind of easy to learn how to program using it :)
 
 Next, we will see [how the type system works](https://github.com/Gabie-of-the-Bo/Nessa-Language/wiki/Type-system-and-binding).
