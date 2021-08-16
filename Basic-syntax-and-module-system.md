@@ -30,12 +30,12 @@ We can see an example of a function definition that calculates the square of a g
 
 ```typescript
 // Standard, full definition
-square(n: Number) {
+fn square(n: Number) {
     return n * n;
 }
 
 // Omitted return (returns tail expression)
-square(n: Number) { 
+fn square(n: Number) { 
     n * n
 }
 
@@ -52,7 +52,7 @@ The same way we define this, we can use flow control directives in order to crea
 
 ```typescript
 // Standard, full definition
-is_prime(n: Number) {
+fn is_prime(n: Number) {
     for i in range(2, n){
         if n % i == 0 {
             return false;
@@ -63,7 +63,7 @@ is_prime(n: Number) {
 }
 
 // Using standard functions
-is_prime(n: Number) {
+fn is_prime(n: Number) {
     return range(2, n).any((i: Number) => n % i == 0);
 }
 ```
@@ -77,7 +77,7 @@ Let's create a full example. This module will contain functions to crate an arra
 ```typescript
 // array_range.nessa
 
-range_array(from: Number, to: Number) {
+fn range_array(from: Number, to: Number) {
     let res: Array<Number> = [];
 
     for i in range(from, to) {
