@@ -3,7 +3,7 @@
 As we have already seen, _Nessa_ allows the programmer to define custom functions, just as most programming languages. We can see an example below:
 
 ```typescript
-multiply(a: Number, b: Number) {
+fn multiply(a: Number, b: Number) {
     return a * b;
 }
 ```
@@ -11,7 +11,7 @@ multiply(a: Number, b: Number) {
 Alternatively, we can omit the return keyword if we want to return the value that the **last line of code returns** (also called **tail expression**):
 
 ```typescript
-multiply(a: Number, b: Number) {
+fn multiply(a: Number, b: Number) {
     a * b
 }
 ```
@@ -28,19 +28,19 @@ All these are **functionally equivalent**, but there is a difference: a lambda e
 
 ```typescript
 // First overload
-sum(a: Number, b: Number) {
+fn sum(a: Number, b: Number) {
     return a + b;
 }
 
 // Second overload, no problem here
-sum(a: String, b: String) {
+fn sum(a: String, b: String) {
     return a + b;
 }
 
 // Third overload
 // This definition subsumes the second one, so it cannot be defined
 // This means that every set of arguments that matches the second overload's parameters also matches this one's
-sum(a: Number | String, b: String) {
+fn sum(a: Number | String, b: String) {
     return String(a) + b;
 }
 ```
@@ -49,13 +49,13 @@ These subsumptions can also happen the other way:
 
 ```typescript
 // First overload
-test(a: *) {
+fn test(a: *) {
     // Some procedure
 }
 
 // Second overload
 // This definition is subsumed by the previous one, so it cannot be defined
-test(a: Number) {
+fn test(a: Number) {
     // Some procedure
 }
 ```
@@ -64,12 +64,12 @@ However, this does not mean that there is no ambiguity at all. If the interprete
 
 ```typescript
 // First overload
-test(a: Number | String) {
+fn test(a: Number | String) {
     // Some procedure
 }
 
 // Second overload
-test(a: String | Bool) {
+fn test(a: String | Bool) {
     // Some procedure
 }
 
@@ -101,15 +101,15 @@ nary operator "`" to "´";
 And, of course, you can define its overloads with this syntax (this includes predefined operators):
 
 ```typescript
-~(a: Number) {
+op ~(a: Number) {
   return a + 1;
 }
 
-(a: Number)! {
+op (a: Number)! {
   return a + 1;
 }
 
-(a: Number) <=> (b: Number) {
+op (a: Number) <=> (b: Number) {
   if a < b {
     return -1;
   }
@@ -121,7 +121,7 @@ And, of course, you can define its overloads with this syntax (this includes pre
   return 0;
 }
 
-(a: Number) `(b: Number, c: Number)´ {
+op (a: Number) `(b: Number, c: Number)´ {
   return a + b * c; // This one is pretty much made up
 }
 ```
