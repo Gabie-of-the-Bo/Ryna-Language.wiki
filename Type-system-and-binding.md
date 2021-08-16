@@ -26,23 +26,25 @@ let e: &&(*, Array<Number | String>);
 One question you might already have is "does a value have to be the exact type of a variable in order to be able to be assigned to it?". The answer is _not exactly_. These are the rules for type binding:
 
 * A value of any type can be bound to a variable of the exact same type.
-* A basic type can be bound to a variable of the same type or to any reference to a value to which it is bindable:
+* A basic type can be bound to a variable of the same type:
 
   ```typescript
   let a: Number = 5;   // Ok
-  let b: &Number = 5;  // Ok
-  let b: &&Number = 5; // Ok
-  let b: &&* = 5;      // Ok
+  let b: &Number = &5; // Ok
+  let b: &&* = &&5;    // Ok
   let b: String = 7;   // Error
   ```
 
-* A mutable reference can be bound to any kind of reference to a value to which it is bindable:
+* A reference can be bound to any reference of the same kind to a value to which it is bindable:
 
   ```typescript
   let value: Number = 5;
 
   let a: &&Number = &&value; // Ok
-  let b: &Number = &&value;  // Ok
+  let b: &Number = &value;   // Ok
+  let c: &* = &value;        // Ok
+  let c: &String = &value;   // Error, Number is not bindable to String
+  let c: &&Number = &value;  // Error, a constant reference cannot be bound to a mutable one
   ```
 
 * A value can be bound to a variable with an **or type** if and only if it is bindable to any of its subtypes:
@@ -56,19 +58,19 @@ One question you might already have is "does a value have to be the exact type o
 * A value can be bound to a variable with an **and type** if and only if it is of another **and type** with the same number of types and every subtype is bindable to the corresponding target subtype:
 
   ```typescript
-  let a: (Number, String) = (5, "a");   // Ok
-  let b: (&Number, &String) = (5, "a"); // Ok
-  let c: (Number, &&String) = (5, "a"); // Ok
-  let d: (Number, String) = (5, 100);   // Error
+  let a: (Number, String) = (5, "a");     // Ok
+  let b: (&Number, String) = (&5, "a");   // Ok
+  let c: (Number, &&String) = (5, &&"a"); // Ok
+  let d: (Number, String) = (5, 100);     // Error, the second Number cannot be bound to String
   ```
 
 * A value can be bound to a variable with a **template type** if and only if it is bindable to the unparametered type and every parameter is bindable as if it were an and type:
 
   ```typescript
-  let a: Array<Number> = [5];    // Ok
-  let a: Array<&String> = ["a"]; // Ok
-  let a: Array<&&*> = [5, "5"];  // Ok
-  let a: Array<String> = [6];    // Error
+  let a: Array<Number> = [5];        // Ok
+  let a: Array<&String> = [&"a"];    // Ok
+  let a: Array<&&*> = [&&5, &&"5"];  // Ok
+  let a: Array<String> = [6];        // Error, Number cannot be bound to String
   ```
 
 * Every value can be bound to a variable of the wildcard type:
