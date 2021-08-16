@@ -81,3 +81,51 @@ test("a")  // Error, either of them could work
 Having all these cases in mind, we can take a look at the operators.
 
 ## About operators
+
+In _Nessa_ we have three types of operators:
+* **<u>Unary</u>**: they transform **one** operand. There are two types:
+  * **<u>Prefix</u>**: they are placed **before** the operand. An example would be the negation operator ```!```.
+  * **<u>Postfix</u>**: they are placed **after** the operand. An example would be the increment operator ```++```.
+* **<u>Binary</u>**: they act on **two** operands. An example would be the addition operator ```+```.
+* **<u>N-ary</u>**: they act on **two or more** operands. An example would be the call operator ```()```. These are always represented as enclosing operators in this language: ```arg_1(arg_2, arg_3, ..., arg_n)```
+
+All of these can be defined in nessa using the following syntax:
+
+```typescript
+unary prefix operator "~";
+unary postfix operator "!";
+binary operator "<=>";
+nary operator "`" to "´";
+```
+
+And, of course, you can define its overloads with this syntax (this includes predefined operators):
+
+```typescript
+~(a: &Number) {
+  return a + 1;
+}
+
+(a: &Number)! {
+  return a + 1;
+}
+
+(a: &Number) <=> (b: &Number) {
+  if a < b {
+    return -1;
+  }
+  
+  if a > b {
+    return 1;
+  }
+  
+  return 0;
+}
+
+(a: &Number) `(b: &Number, c: &Number)´ {
+  return a + b * c; // This one is pretty much made up
+}
+```
+
+The same subsumption and ambiguity rules apply to these definitions.
+
+Once this is cleared up, let's take a look into [custom classes](https://github.com/Gabie-of-the-Bo/Nessa-Language/wiki/Custom-classes-and-casts). 
