@@ -101,15 +101,15 @@ nary operator "`" to "´";
 And, of course, you can define its overloads with this syntax (this includes predefined operators):
 
 ```typescript
-~(a: &Number) {
+~(a: Number) {
   return a + 1;
 }
 
-(a: &Number)! {
+(a: Number)! {
   return a + 1;
 }
 
-(a: &Number) <=> (b: &Number) {
+(a: Number) <=> (b: Number) {
   if a < b {
     return -1;
   }
@@ -121,7 +121,7 @@ And, of course, you can define its overloads with this syntax (this includes pre
   return 0;
 }
 
-(a: &Number) `(b: &Number, c: &Number)´ {
+(a: Number) `(b: Number, c: Number)´ {
   return a + b * c; // This one is pretty much made up
 }
 ```
