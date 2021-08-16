@@ -40,7 +40,7 @@ square(n: Number) {
 }
 
 // Lambda expression (with tail expression return)
-square = (n: Number) => { n * n }
+let square = (n: Number) => { n * n }
 
 // All of them are called the same way
 println(square(10)) // Prints "100"
