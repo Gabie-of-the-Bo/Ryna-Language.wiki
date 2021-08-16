@@ -80,3 +80,5 @@ One question you might already have is "does a value have to be the exact type o
   ```
 
 In any other case, you cannot bind the value to a variable unless you transform the data.
+
+Now that we already know how types work in _Nessa_, let's see how [custom operators and overloads work](https://github.com/Gabie-of-the-Bo/Nessa-Language/wiki/Custom-operators-and-function-overloads).
