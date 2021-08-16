@@ -1,4 +1,4 @@
-# Function overloads
+## Function overloads
 
 As we have already seen, _Nessa_ allows the programmer to define custom functions, just as most programming languages. We can see an example below:
 
@@ -80,4 +80,4 @@ test("a")  // Error, either of them could work
 
 Having all these cases in mind, we can take a look at the operators.
 
-# About operators
+## About operators
