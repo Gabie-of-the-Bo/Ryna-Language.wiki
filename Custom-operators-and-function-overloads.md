@@ -19,7 +19,7 @@ multiply(a: Number, b: Number) {
 As a last alternative, we can define functions as **lambda expressions**, which are bound to variables:
 
 ```typescript
-multiply = (a: Number, b: Number) => {
+let multiply = (a: Number, b: Number) => {
     a * b
 }
 ```
